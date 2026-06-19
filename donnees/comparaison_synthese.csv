@@ -1,0 +1,6 @@
+integrateur,ordre_theorique,duree_calcul_s,derive_energie_finale,energie_initiale_J
+Euler,1.0,22.0383,+8.8088e-03,-1.980302e+35
+Verlet,2.0,41.4732,-2.5724e-08,-1.980302e+35
+Ruth3,3.0,62.2354,-9.3077e-13,-1.980302e+35
+Yoshida4,4.0,82.5451,+3.5036e-12,-1.980302e+35
+RK4,4.0,104.9691,-7.0478e-13,-1.980302e+35

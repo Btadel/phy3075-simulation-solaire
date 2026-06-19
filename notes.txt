@@ -1,0 +1,21 @@
+Notes perso sur l'etat du projet (avant la redaction du rapport)
+
+Ce qui marche :
+- les 5 integrateurs (verlet, rk4, ruth3, yoshida4, euler) sont branches dans simuler()
+  et les ordres de convergence sortent bien (verlet ~2, ruth3 ~3, yoshida4 et rk4 ~4, euler ~1)
+- conservation de l'energie avec verlet : ~1e-8 sur 20 ans, largement sous le seuil de 1e-6
+- periode de la Terre : 365.49 j au lieu de 365.25, c'est coherent avec le modele
+  Terre-Soleil simplifie
+- la requete a l'API Horizons fonctionne, verifie avec la position de la Terre a J2000
+- flyby de Jupiter ok, le gain de vitesse est calcule
+- sections de Poincare et sensibilite aux conditions initiales : ca tourne, mais il faut
+  lancer au moins 100-200 ans sinon 0 point (periode de ~5 ans a 3 UA)
+
+A faire / a decider :
+- decider si le volet chaos va dans le rapport final ou pas
+- verifier que le defaut de simuler() est bien verlet et pas rk4
+- pas de tests automatises, si j'ai le temps
+
+Attention : dans calculer_accelerations le flag _accel_pret persiste entre les appels,
+c'est correct tant qu'on reste sur verlet mais fragile si on melange les integrateurs
+sur la meme liste de corps.
